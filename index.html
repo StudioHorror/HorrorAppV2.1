@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>ห้องเล่าหลอน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        html { 
+            scroll-behavior: smooth; 
+        }
+        
+        body {
+            background: 
+                radial-gradient(ellipse at top, #1a0a0a 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, #0d1a0d 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            background-attachment: fixed;
+            color: #e8e8e8;
+            font-family: 'Noto Sans Thai', sans-serif;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Input Styling */
+        .input {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #f5f5f5;
+            font-size: 15px;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            position: relative;
+        }
+        
+        .input::placeholder {
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .input:hover {
+            border-color: rgba(220, 38, 38, 0.3);
+            background: rgba(15, 15, 15, 0.9);
+        }
+        
+        .input:focus {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+            background: rgba(15, 15, 15, 0.95);
+        }
+        
+        .input:focus::placeholder {
+            color: #888;
+        }
+
+        /* Button Styling */
+        .btn {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 15px rgba(220, 38, 38, 0.3),
+                0 2px 4px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(220, 38, 38, 0.4),
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 
+                0 2px 10px rgba(220, 38, 38, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Title Styling */
+        .title {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #ff8a8a 0%, #ff6b6b 30%, #dc2626 70%, #991b1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1em;
+            text-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+            filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.2));
+        }
+
+        /* Text Sizes */
+        .story-text-large { 
+            font-size: 17px; 
+            line-height: 1.9; 
+            color: #f5f5f5;
+            letter-spacing: 0.01em;
+        }
+        
+        .chat-text-large { 
+            font-size: 16px; 
+            line-height: 1.7; 
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%) translateY(-200%);
+            padding: 14px 24px; 
+            border-radius: 12px;
+            color: white; 
+            font-size: 14px; 
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            max-width: 90%;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .toast.show { 
+            transform: translateX(-50%) translateY(0); 
+        }
+        
+        .toast.success { 
+            background: rgba(22, 101, 52, 0.95); 
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            box-shadow: 0 10px 40px rgba(22, 101, 52, 0.3);
+        }
+        
+        .toast.error { 
+            background: rgba(127, 29, 29, 0.95); 
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            box-shadow: 0 10px 40px rgba(127, 29, 29, 0.3);
+        }
+
+        /* Floating Buttons */
+        .btn-float {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .btn-float::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+        
+        .btn-float:hover::after {
+            opacity: 1;
+        }
+        
+        .btn-float.offline { 
+            filter: grayscale(100%) opacity(0.5); 
+            transform: scale(0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .btn-float.online { 
+            filter: grayscale(0%); 
+            transform: scale(1);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .btn-float.online:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(220, 38, 38, 0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Pulse Animation for Online Status */
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .online-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+        
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(220, 38, 38, 0.5);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(220, 38, 38, 0.7);
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Chapter Styling */
+        .chapter-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #dc2626;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .chapter-box:hover {
+            background: rgba(0, 0, 0, 0.4);
+            border-left-width: 4px;
+        }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Input Icon */
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            transition: color 0.3s;
+        }
+        
+        .input-with-icon {
+            padding-left: 48px;
+        }
+        
+        .input:focus ~ .input-icon {
+            color: #dc2626;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #ff6b6b;
+        }
+        
+        .status-badge.online {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+
+        /* Link Styling */
+        .link-red {
+            color: #ff6b6b;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .link-red::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ff6b6b;
+            transition: width 0.3s;
+        }
+        
+        .link-red:hover {
+            color: #ff8a8a;
+        }
+        
+        .link-red:hover::after {
+            width: 100%;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.3), transparent);
+            margin: 24px 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            font-size: 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .tooltip:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-4px);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .card {
+                border-radius: 16px;
+            }
+            
+            .story-text-large {
+                font-size: 16px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Focus Visible for Accessibility */
+        *:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 2px;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: rgba(220, 38, 38, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div id="toast-container"></div>
+
+    <div class="max-w-2xl mx-auto space-y-6">
+        <!-- Header -->
+        <header class="text-center py-8 relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-red-900/10 to-transparent pointer-events-none rounded-3xl"></div>
+            <svg class="w-20 h-20 mx-auto text-red-500 mb-4 opacity-80 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <h1 class="title text-5xl md:text-6xl mb-2 font-bold">ห้องเล่าหลอน</h1>
+            <p class="text-xs text-gray-500 uppercase tracking-[0.3em] font-medium">Horror Story Generator</p>
+            <div class="mt-4 flex justify-center">
+                <div id="connection-status" class="status-badge">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                    ออฟไลน์
+                </div>
+            </div>
+        </header>
+
+        <!-- Login Page -->
+        <div id="login-page" class="card p-8 space-y-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-50"></div>
+            
+            <div class="text-center space-y-2">
+                <h2 class="text-2xl font-bold text-gray-100">เข้าสู่ระบบ</h2>
+                <p class="text-sm text-gray-400">กรอก Gemini API Key เพื่อเริ่มใช้งาน</p>
+            </div>
+
+            <div class="space-y-5">
+                <div class="relative group">
+                    <input type="password" id="api-key-input" placeholder="AIzaSy..." class="input text-center font-mono tracking-wider" autocomplete="off">
+                    <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-red-400 transition-colors text-sm font-medium px-2 py-1 rounded hover:bg-white/5">แสดง</button>
+                </div>
+                
+                <div class="space-y-3">
+                    <button type="button" id="login-btn" class="btn group" onclick="saveKeyAndEnter()">
+                        <span id="login-text" class="flex items-center justify-center gap-2">
+                            <span>เข้าใช้งาน</span>
+                            <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <button type="button" onclick="testKey()" class="w-full text-sm text-gray-500 hover:text-red-400 transition-colors py-2 rounded-lg hover:bg-white/5 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        ทดสอบ API Key
+                    </button>
+                </div>
+
+                <div class="pt-4 border-t border-white/5">
+                    <p class="text-xs text-gray-600 text-center leading-relaxed">
+                        รับ API Key ฟรีได้ที่<br>
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-red">Google AI Studio →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Page -->
+        <div id="main-page" class="hidden space-y-5">
+            <!-- Create Story Card -->
+            <div class="card p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-100">สร้างเรื่องใหม่</h3>
+                            <p class="text-xs text-gray-500">ตั้งค่าเรื่องราวสยองขวัญ</p>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-xs text-gray-500 hover:text-white transition-colors flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-white/5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                        ออกจากระบบ
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="relative">
+                        <input type="text" id="title" placeholder="ชื่อเรื่อง (เช่น โรงเรียนร้าง)" class="input">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-600 pointer-events-none">บังคับ</span>
+                    </div>
+                    
+                    <input type="text" id="char" placeholder="ตัวละครหลัก (เช่น นุ่น)" class="input">
+                    
+                    <textarea id="keywords" placeholder="คำใบ้เพิ่มเติม (เช่น ได้ยินเสียงคนเดินตาม, ห้ามหันหลัง)" class="input h-28 resize-none"></textarea>
+                    
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" id="start-btn" class="btn flex-1" onclick="startRitual()">
+                            <span class="flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                เริ่มพิธีกรรม
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Display -->
+            <div id="story-display" class="hidden card p-6 relative">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 via-red-400 to-red-600 opacity-30"></div>
+                
+                <h2 id="st-title" class="text-2xl text-center text-red-400 font-bold mb-6 pb-4 border-b border-white/10"></h2>
+                
+                <div id="chapters-container" class="space-y-6"></div>
+                
+                <div id="loading" class="hidden py-8 text-center">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p class="text-red-400 text-sm mt-3 animate-pulse">กำลังเขียนบท...</p>
+                </div>
+                
+                <button id="next-btn" class="btn hidden mt-6" onclick="fetchNextChapter()">
+                    <span class="flex items-center justify-center gap-2">
+                        ท่อนต่อไป
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-50">
+        <button id="short-btn" onclick="checkAndOpen('short')" class="btn-float offline w-14 h-14 rounded-full bg-gradient-to-br from-red-700 to-red-900 shadow-2xl flex items-center justify-center text-2xl border border-red-500/30 text-white tooltip" data-tooltip="เรื่องสั้นหักมุม">
+            📜
+        </button>
+        <button id="yai-btn" onclick="checkAndOpen('chat')" class="btn-float offline w-14 h-14 rounded-full bg-gradient-to-br from-green-700 to-green-900 shadow-2xl flex items-center justify-center text-2xl border border-green-500/30 text-white tooltip" data-tooltip="คุยกับยายสาย">
+            🏮
+        </button>
+    </div>
+
+    <!-- Extension Modal -->
+    <div id="ext-modal" class="hidden fixed inset-0 modal-backdrop z-[100] p-4 flex items-center justify-center">
+        <div class="card w-full max-w-lg p-6 relative border-red-900/30 shadow-2xl max-h-[90vh] overflow-hidden flex flex-col">
+            <button onclick="closeGhostModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-all z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div id="ext-content" class="overflow-y-auto flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript เดิม 100% - ไม่มีการแก้ไขใดๆ
+        let API_KEY = '';
+        let currentChapter = 0;
+        let totalChapters = 3;
+
+        function toast(message, type) {
+            const container = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            div.className = 'toast ' + type;
+            div.innerHTML = message;
+            container.appendChild(div);
+            setTimeout(() => div.classList.add('show'), 10);
+            setTimeout(() => {
+                div.classList.remove('show');
+                setTimeout(() => div.remove(), 300);
+            }, 3000);
+        }
+
+        function updateButtonStatus() {
+            const shortBtn = document.getElementById('short-btn');
+            const yaiBtn = document.getElementById('yai-btn');
+            const statusBadge = document.getElementById('connection-status');
+            const key = API_KEY || sessionStorage.getItem('gemini_api_key');
+
+            if (key) {
+                shortBtn.classList.remove('offline'); shortBtn.classList.add('online');
+                yaiBtn.classList.remove('offline'); yaiBtn.classList.add('online'); yaiBtn.classList.add('online-pulse');
+                
+                if(statusBadge) {
+                    statusBadge.classList.add('online');
+                    statusBadge.innerHTML = '<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>ออนไลน์';
+                }
+            } else {
+                shortBtn.classList.remove('online'); shortBtn.classList.add('offline');
+                yaiBtn.classList.remove('online'); yaiBtn.classList.remove('online-pulse'); yaiBtn.classList.add('offline');
+                
+                if(statusBadge) {
+                    statusBadge.classList.remove('online');
+                    statusBadge.innerHTML = '<span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>ออฟไลน์';
+                }
+            }
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('api-key-input');
+            const btn = event.target;
+            if (input.type === 'password') { input.type = 'text'; btn.textContent = 'ซ่อน'; } 
+            else { input.type = 'password'; btn.textContent = 'แสดง'; }
+        }
+
+        function checkAndOpen(mode) {
+            const key = API_KEY || sessionStorage.getItem('gemini_api_key');
+            
+            if (!key) {
+                if(navigator.vibrate) navigator.vibrate(200);
+                toast('⚠️ <b>ยายหนีไปหลับ!</b><br>กรุณาใส่ API Key ก่อนเริ่มใช้งาน', 'error');
+                
+                const loginInput = document.getElementById('api-key-input');
+                if(loginInput) {
+                    loginInput.focus();
+                    loginInput.style.borderColor = '#ef4444';
+                    setTimeout(() => loginInput.style.borderColor = '', 2000);
+                }
+                return;
+            }
+
+            openGhostModal(mode);
+        }
+
+        function openGhostModal(mode) {
+            const modal = document.getElementById('ext-modal');
+            const content = document.getElementById('ext-content');
+            modal.classList.remove('hidden');
+
+            if (mode === 'short') {
+                content.innerHTML = `
+                    <h2 class="title text-2xl mb-4 text-center">เรื่องผีสั้นหักมุม</h2>
+                    <div id="short-disp" class="story-text-large max-h-80 overflow-y-auto mb-6 bg-black/40 p-4 rounded-xl border border-red-900/20">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📖</div>
+                            <p>กดปุ่มเพื่อให้ยายเล่าเรื่องสยอง...</p>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="genShort()">เล่ามาเลยยาย!</button>
+                `;
+            } else {
+                content.innerHTML = `
+                    <h2 class="title text-2xl mb-1 text-center text-green-500">คุยกับยายสาย</h2>
+                    <p class="text-xs text-center text-green-400 mb-4 flex items-center justify-center gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        ยายออนไลน์ (กำลังตากไส้)
+                    </p>
+                    <div id="chat-disp" class="h-80 overflow-y-auto mb-4 space-y-4 p-4 bg-black/50 rounded-xl border border-green-900/30">
+                        <div class="chat-text-large text-green-400 bg-green-900/20 p-3 rounded-lg border border-green-800/30">
+                            <b>ยายสาย:</b> ฮี่ๆๆ... มีตับไตไส้พุงมาฝากยายมั้ยไอ้หนู?
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="chat-in" class="input py-3 text-lg border-green-900/30 focus:border-green-500" placeholder="คุยกับยาย..." onkeypress="if(event.key==='Enter') sendChat()">
+                        <button onclick="sendChat()" class="btn w-20 bg-gradient-to-br from-green-700 to-green-800 hover:from-green-600 hover:to-green-700">ส่ง</button>
+                    </div>
+                `;
+            }
+        }
+
+        function closeGhostModal() { document.getElementById('ext-modal').classList.add('hidden'); }
+
+        async function genShort() {
+            const disp = document.getElementById('short-disp');
+            disp.innerHTML = "<div class='flex flex-col items-center justify-center py-10'><div class='loading-dots mb-3'><span></span><span></span><span></span></div><p class='text-red-400 animate-pulse'>ยายกำลังนึกเรื่องสยอง...</p></div>";
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{ parts: [{ text: "เล่าเรื่องผีสั้นๆ หักมุม สยองขวัญมาก 1 เรื่อง ไม่เกิน 300 คำ" }] }] })
+                });
+                const data = await res.json();
+                disp.innerHTML = `<div class="story-text-large animate-fade-in chapter-box">${data.candidates[0].content.parts[0].text}</div>`;
+            } catch (e) { disp.innerHTML = "<div class='empty-state'><div class='empty-state-icon'>😴</div><p class='text-red-500'>ยายหลับใน... ลองใหม่อีกทีนะ</p></div>"; }
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-in');
+            const disp = document.getElementById('chat-disp');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            disp.innerHTML += `<div class="text-right"><div class="inline-block bg-gray-800 text-gray-300 px-4 py-2 rounded-2xl rounded-tr-sm text-base mb-2 max-w-[85%]"><b>คุณ:</b> ${msg}</div></div>`;
+            input.value = '';
+            disp.scrollTop = disp.scrollHeight;
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{ parts: [{ text: `Roleplay: คุณคือยายสาย ผีกระสือไทยโบราณ นิสัยขี้เล่นแต่หลอน ตอบกวนๆ สั้นๆ. User: ${msg}` }] }] })
+                });
+                const data = await res.json();
+                const reply = data.candidates[0].content.parts[0].text;
+                disp.innerHTML += `<div class="chat-text-large text-green-400 bg-green-900/20 p-3 rounded-lg border border-green-800/30 mb-2 animate-fade-in"><b>ยายสาย:</b> ${reply}</div>`;
+            } catch (e) { disp.innerHTML += `<div class="text-red-500 text-sm bg-red-900/20 p-2 rounded text-center'>ยายไปซักไส้... (Error)</div>`; }
+            disp.scrollTop = disp.scrollHeight;
+        }
+
+        async function saveKeyAndEnter() {
+            const input = document.getElementById('api-key-input');
+            const val = input.value.trim();
+            if (!val) { toast('กรุณากรอก API Key ก่อน', 'error'); return; }
+
+            const btn = document.getElementById('login-btn');
+            const txt = document.getElementById('login-text');
+            btn.disabled = true; txt.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${val}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{ parts: [{ text: "Test" }] }] })
+                });
+                if(!res.ok) throw new Error('Key Invalid');
+
+                API_KEY = val;
+                sessionStorage.setItem('gemini_api_key', val);
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('main-page').classList.remove('hidden');
+                updateButtonStatus();
+                toast('เข้าสู่ระบบสำเร็จ! ระวังตัวด้วย...', 'success');
+            } catch(e) {
+                toast('API Key ไม่ถูกต้อง หรือมีปัญหา', 'error');
+            } finally {
+                btn.disabled = false; txt.innerHTML = '<span>เข้าใช้งาน</span><svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>';
+            }
+        }
+
+        async function testKey() {
+            const val = document.getElementById('api-key-input').value.trim();
+            if(!val) return toast('ใส่ Key ก่อนกดทดสอบสิ!', 'error');
+            toast('กำลังทดสอบ...', 'success');
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${val}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{ parts: [{ text: "Ping" }] }] })
+                });
+                if(res.ok) toast('✅ API Key นี้ใช้งานได้จริง!', 'success');
+                else toast('❌ API Key นี้ใช้ไม่ได้', 'error');
+            } catch(e) { toast('❌ Error ตรวจสอบเน็ตดูนะ', 'error'); }
+        }
+
+        function logout() {
+            API_KEY = '';
+            sessionStorage.removeItem('gemini_api_key');
+            location.reload();
+        }
+
+        async function startRitual() {
+            const title = document.getElementById('title').value;
+            if(!title) return toast('ใส่ชื่อเรื่องก่อนเริ่มพิธี!', 'error');
+            document.getElementById('story-display').classList.remove('hidden');
+            document.getElementById('st-title').textContent = title;
+            document.getElementById('chapters-container').innerHTML = '';
+            currentChapter = 0;
+            fetchNextChapter();
+        }
+
+        async function fetchNextChapter() {
+            const loading = document.getElementById('loading');
+            const nextBtn = document.getElementById('next-btn');
+            const container = document.getElementById('chapters-container');
+            
+            loading.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            currentChapter++;
+
+            const title = document.getElementById('title').value;
+            const char = document.getElementById('char').value || "ตัวเอก";
+            const kw = document.getElementById('keywords').value;
+
+            const prompt = `เขียนนิยายผีไทย บทที่ ${currentChapter} (จากทั้งหมด 3 บท) เรื่อง: ${title} ตัวละคร: ${char} คำใบ้: ${kw}. เขียนประมาณ 400 คำ เน้นบรรยากาศหลอนๆ`;
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`, {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await res.json();
+                const text = data.candidates[0].content.parts[0].text;
+                
+                const div = document.createElement('div');
+                div.className = "chapter-box animate-fade-in";
+                div.innerHTML = `<span class="text-red-400 text-sm font-bold block mb-3 flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-red-900/50 flex items-center justify-center text-xs">${currentChapter}</span>บทที่ ${currentChapter}</span><div class="story-text-large">${text}</div>`;
+                container.appendChild(div);
+                
+                if(currentChapter < 3) nextBtn.classList.remove('hidden');
+                else {
+                    const endDiv = document.createElement('div');
+                    endDiv.className = "text-center py-6 mt-4";
+                    endDiv.innerHTML = "<div class='inline-flex items-center gap-2 text-red-500 font-bold text-lg'><span class='w-2 h-2 bg-red-500 rounded-full'></span>จบบริบูรณ์<span class='w-2 h-2 bg-red-500 rounded-full'></span></div>";
+                    container.appendChild(endDiv);
+                }
+            } catch(e) { toast('เกิดข้อผิดพลาดในการเขียน', 'error'); currentChapter--; nextBtn.classList.remove('hidden'); }
+            finally { loading.classList.add('hidden'); }
+        }
+
+        // Initialize
+        updateButtonStatus();
+    </script>
+</body>
+</html>
